@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forex Alert Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📈 Forex Alert Dashboard</h1>
+        
+        <!-- Market status (moved inside container) -->
+        <div id="market-status" class="market-status"></div>
+        
+        <div class="price-grid">
+            {% for pair, price in pairs.items() %}
+            <div class="price-card">
+                <h3>{{ pair }}</h3>
+                <div class="price">${{ "%.4f"|format(price) }}</div>
+                <div class="price-change">--</div>
+                <small>Live Price</small>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="alert-form">
+            <h2>🔔 Create Price Alert</h2>
+            <form id="alertForm" method="POST" action="/create_alert">
+                <div class="form-group">
+                    <label for="pair">Currency Pair:</label>
+                    <select name="pair" id="pair" required>
+                        {% for pair in pairs.keys() %}
+                        <option value="{{ pair }}">{{ pair }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="target_price">Target Price:</label>
+                    <input type="number" name="target_price" id="target_price" 
+                           step="0.0001" placeholder="Enter target price" required>
+                </div>
+                
+                <button type="submit" class="btn btn-submit">Set Alert 🚨</button>
+            </form>
+        </div>
+        
+        <a href="/alerts" class="btn nav-link">View My Alerts 📋</a>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
